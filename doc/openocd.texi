@@ -618,6 +618,9 @@ This is deprecated from Linux v5.3; prefer using @b{linuxgpiod}.
 @item @b{esp_usb_jtag}
 @* A JTAG driver to communicate with builtin debug modules of Espressif ESP32-C3 and ESP32-S3 chips using OpenOCD.
 
+@item @b{ch347}
+@* A JTAG and SWD driver for WCH CH347 adapters in debug mode.
+
 @end itemize
 
 @node About Jim-Tcl
@@ -3600,6 +3603,36 @@ Set chip id to transfer to the ESP USB bridge board
 @example
 espusbjtag chip_id 1
 @end example
+@end deffn
+
+@end deffn
+
+@deffn {Interface Driver} {ch347}
+The WCH CH347 driver supports JTAG and SWD on Linux and Windows. Use mode 3
+on the CH347T and select the transport with @command{transport select}.
+The interface configuration is @file{interface/ch347.cfg}.
+On Windows, the driver requires the WCH library for the OpenOCD executable's
+architecture: @file{CH347DLL.DLL} for 32-bit or @file{CH347DLLA64.DLL} for 64-bit.
+
+@deffn {Config Command} {ch347 vid_pid} vid pid [vid pid ...]
+On Linux, override the default USB vendor and product IDs. Up to three pairs
+can be specified.
+@end deffn
+
+@deffn {Config Command} {ch347 device_desc} string
+Select the USB device by its product string on Linux or by its serial number
+on Windows.
+@end deffn
+
+@deffn {Config Command} {ch347 device_index} index
+On Windows, select the WCH device index. The default is zero. If a string
+was set with @command{ch347 device_desc}, the driver searches by serial
+number instead.
+@end deffn
+
+@deffn {Config Command} {ch347 activity_led} [n]gpio
+Use GPIO 3, 4, 5, or 6 for the activity LED. Prefix the pin number with
+@samp{n} for active low. Choose a pin that is free on your adapter.
 @end deffn
 
 @end deffn

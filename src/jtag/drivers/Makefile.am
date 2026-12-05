@@ -113,6 +113,9 @@ endif
 if ESP_USB_JTAG
 DRIVERFILES += %D%/esp_usb_jtag.c
 endif
+if CH347
+DRIVERFILES += %D%/ch347.c
+endif
 if USBPROG
 DRIVERFILES += %D%/usbprog.c
 endif

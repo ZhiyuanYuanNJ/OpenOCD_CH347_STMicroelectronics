@@ -51,6 +51,9 @@ struct adapter_driver *adapter_drivers[] = {
 #if BUILD_ESP_USB_JTAG == 1
 		&esp_usb_adapter_driver,
 #endif
+#if BUILD_CH347 == 1
+		&ch347_adapter_driver,
+#endif
 #if BUILD_JTAG_VPI == 1
 		&jtag_vpi_adapter_driver,
 #endif
